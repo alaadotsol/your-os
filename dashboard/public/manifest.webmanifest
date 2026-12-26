@@ -1,0 +1,52 @@
+{
+  "name": "YourOS",
+  "short_name": "YourOS",
+  "description": "Private personal operating system for daily radar, tailored tips, second brain, work pulse, and finance.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F0F11",
+  "theme_color": "#0F0F11",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "url": "/"
+    },
+    {
+      "name": "Playbook & Tips",
+      "short_name": "Playbook",
+      "url": "/insights"
+    },
+    {
+      "name": "Work Pulse",
+      "short_name": "Work",
+      "url": "/work"
+    },
+    {
+      "name": "Private Brain",
+      "short_name": "Brain",
+      "url": "/brain"
+    }
+  ]
+}

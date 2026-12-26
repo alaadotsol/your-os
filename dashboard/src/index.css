@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-size: calc(16px * var(--ui-scale, 1));
+    color-scheme: dark;
+    --bg: #0f0f11;
+    --bg-elevated: #1c1c22;
+    --bg-sidebar: #141417;
+    --bg-card: #18181c;
+    --bg-subtle: #151519;
+    --bg-muted: #202027;
+    --bg-input: #141419;
+    --bg-table-head: #1c1c22;
+    --bg-table-hover: rgba(255, 255, 255, 0.032);
+    --bg-hover: #282830;
+    --bg-pill-active: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.085);
+    --border-row: rgba(255, 255, 255, 0.055);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --glass-header-bg: #0f0f11;
+    --glass-filter-bg: #141417;
+    --glass-tooltip-bg: #1c1c22;
+    --glass-palette-bg: #18181c;
+    --text: #f4f4f5;
+    --text-muted: #a1a1b0;
+    --accent: #f4f4f5;
+    --accent-fg: #0f0f11;
+    --accent-brand: #a855f7;
+    --accent-brand-strong: #9333ea;
+    --accent-brand-fg: #0f0f11;
+    --accent-text: #c894ff;
+    --accent-soft: rgba(168, 85, 247, 0.14);
+    --accent-soft-strong: rgba(168, 85, 247, 0.22);
+    --accent-border: rgba(168, 85, 247, 0.38);
+    --positive: #34d378;
+    --positive-soft: rgba(34, 197, 94, 0.14);
+    --positive-border: rgba(34, 197, 94, 0.32);
+    --negative: #fb7185;
+    --negative-soft: rgba(244, 63, 94, 0.14);
+    --negative-border: rgba(244, 63, 94, 0.32);
+    --warning: #f5a623;
+    --warning-soft: rgba(245, 158, 11, 0.14);
+    --warning-border: rgba(245, 158, 11, 0.36);
+    --warning-fg: #0f0f11;
+    --info: #c894ff;
+    --scrollbar-thumb: rgba(152, 152, 166, 0.26);
+    --scrollbar-thumb-hover: rgba(168, 85, 247, 0.5);
+    --chart-grid: rgba(255, 255, 255, 0.07);
+    --chart-axis: #9b9baa;
+    --chart-cursor: rgba(255, 255, 255, 0.055);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft-strong);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.022em;
+  }
+}
+
+.font-mono-num {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.015em;
+}
+
+.font-code {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Theme-Adaptive Flat Surfaces */
+.card-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.sidebar-surface {
+  background-color: var(--bg-sidebar);
+  border-color: var(--border);
+}
+
+.glass-header {
+  background-color: var(--glass-header-bg);
+  border-bottom: 1px solid var(--border);
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+.glass-filter-bar {
+  background-color: var(--glass-filter-bg);
+  border-top: 1px solid var(--border);
+}
+
+.glass-pill {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border);
+}
+
+.glass-tooltip {
+  background-color: var(--glass-tooltip-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.dark .glass-tooltip {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+.palette-surface {
+  background-color: var(--glass-palette-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.20);
+}
+
+.dark .palette-surface {
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.56);
+}
+
+.input-surface {
+  background-color: var(--bg-input);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.console-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+}
+
+.console-input::placeholder {
+  color: var(--text-muted);
+}
+
+.console-input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.console-input:focus {
+  outline: none;
+  border-color: var(--accent-brand);
+}
+
+.pill-active {
+  background-color: var(--bg-pill-active);
+  border-color: var(--border-strong);
+}
+
+.muted-surface {
+  background-color: var(--bg-muted);
+}
+
+.border-subtle {
+  border-color: var(--border);
+}
+
+.text-muted-fg {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent-text);
+}
+
+.text-accent-brand {
+  color: var(--accent-brand);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.bg-accent-brand {
+  background-color: var(--accent-brand);
+  color: var(--accent-brand-fg);
+}
+
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.bg-accent-soft-strong {
+  background-color: var(--accent-soft-strong);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.bg-positive-soft {
+  background-color: var(--positive-soft);
+  border-color: var(--positive-border);
+  color: var(--positive);
+}
+
+.bg-negative-soft {
+  background-color: var(--negative-soft);
+  border-color: var(--negative-border);
+  color: var(--negative);
+}
+
+.bg-warning-soft {
+  background-color: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+.text-positive {
+  color: var(--positive);
+}
+
+.text-negative {
+  color: var(--negative);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.text-info {
+  color: var(--info);
+}
+
+/* Tactile Apple-style press micro-interaction */
+button:not(:disabled) {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* Privacy Mode: cleanly obscure chart numeric axes & tagged amounts without breaking layout */
+.privacy-mode .recharts-yAxis .recharts-cartesian-axis-tick-value,
+.privacy-mode .recharts-pie-label-text,
+.privacy-mode .recharts-reference-line-label {
+  filter: blur(6px);
+  opacity: 0.45;
+  user-select: none;
+  transition: filter 180ms ease, opacity 180ms ease;
+}
+
+.privacy-mode .recharts-tooltip-item-value {
+  filter: blur(5px);
+  user-select: none;
+}
+
+.privacy-blur {
+  transition: filter 180ms ease;
+}
+
+.privacy-mode .privacy-blur {
+  filter: blur(6px);
+  user-select: none;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Unified Console Tables */
+.table-frame {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  contain: layout style paint;
+  overscroll-behavior: contain;
+}
+
+.console-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.75rem;
+}
+
+.table-head,
+.table-head-sticky {
+  background-color: var(--bg-table-head);
+  color: var(--text-muted);
+  font-size: 0.65625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.table-head-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table-head th,
+.table-head-sticky th {
+  background-color: var(--bg-table-head);
+  border-bottom: 1px solid var(--border);
+}
+
+.table-head-sticky th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transform: translateZ(0);
+}
+
+.console-table tbody tr {
+  transition: background-color 120ms ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 42px;
+}
+
+.console-table tbody tr:hover {
+  background-color: var(--bg-table-hover);
+}
+
+.console-table tbody tr + tr td {
+  border-top: 1px solid var(--border-row);
+}
+
+.console-table thead th:first-child,
+.console-table tbody td:first-child {
+  padding-left: 0.875rem;
+}
+
+.console-table thead th:last-child,
+.console-table tbody td:last-child {
+  padding-right: 0.875rem;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Recharts theme-adaptive tooltip & bar hover cursor */
+.recharts-tooltip-cursor {
+  fill: var(--chart-cursor) !important;
+  stroke: var(--border-strong) !important;
+}
+.recharts-default-tooltip {
+  background-color: var(--glass-tooltip-bg) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+  color: var(--text) !important;
+}
+.dark .recharts-default-tooltip {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52) !important;
+}
+.recharts-tooltip-label {
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+.recharts-tooltip-item {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+}
+.recharts-tooltip-item-name {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+.recharts-tooltip-item-value {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* iPhone-first Full PWA Ergonomics */
+html, body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, input, select {
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ios-tab-bar {
+  background-color: var(--glass-header-bg);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="search"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

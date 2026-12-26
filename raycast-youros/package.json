@@ -1,0 +1,67 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "youros-brain",
+  "title": "YourOS Brain",
+  "description": "Save web pages and articles from your active browser tab with personal notes straight into YourOS Brain and AI sync context.",
+  "icon": "icon.png",
+  "author": "youros",
+  "categories": [
+    "Productivity",
+    "Web"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "save-clip",
+      "title": "Save to YourOS Brain",
+      "subtitle": "YourOS",
+      "description": "Save the active browser page (Dia, Brave, Safari, Arc, Chrome) or clipboard URL with your personal note.",
+      "mode": "view"
+    },
+    {
+      "name": "search-clips",
+      "title": "Search YourOS Brain",
+      "subtitle": "YourOS",
+      "description": "Search and open saved web clips, notes, and memories from YourOS Brain.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "type": "password",
+      "required": true,
+      "title": "YourOS Agent API Key",
+      "description": "Bearer key from YourOS -> Security -> Agent API Key."
+    },
+    {
+      "name": "baseUrl",
+      "type": "textfield",
+      "required": false,
+      "default": "http://127.0.0.1:4310",
+      "title": "YourOS Local API URL",
+      "description": "Loopback YourOS server URL (default http://127.0.0.1:4310)."
+    },
+    {
+      "name": "webUrl",
+      "type": "textfield",
+      "required": false,
+      "default": "https://youros.localhost",
+      "title": "YourOS Web URL",
+      "description": "Browser URL used when opening saved clips in YourOS."
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist -o ~/.config/raycast/extensions/youros-brain",
+    "dev": "ray develop",
+    "lint": "ray lint"
+  }
+}

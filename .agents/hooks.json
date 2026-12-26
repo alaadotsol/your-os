@@ -1,0 +1,11 @@
+{
+  "youros-ui-comments-sync": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/check_ui_comments.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

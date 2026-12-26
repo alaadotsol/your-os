@@ -1,0 +1,32 @@
+# Private user data, SQLite databases, vault docs, backups & certs (NEVER commit)
+data/
+certs/
+raw/
+processed/
+reports/
+dashboard/src/data/
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.crt
+*.enc
+*.acbak
+
+# Dependencies & build outputs
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+raycast-youros/node_modules/
+raycast-youros/dist/
+whatsapp-bridge/bin/
+
+# OS, Python & editor junk
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example

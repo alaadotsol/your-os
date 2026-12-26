@@ -1,0 +1,5 @@
+{
+  "name": "finance",
+  "script": "server",
+  "appPort": 4513
+}
