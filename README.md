@@ -125,6 +125,8 @@ bun test
 
 ## Repository Structure
 
+**[Explore the implementation guide](docs/reference/README.md)** to see how a message becomes a task, how feedback becomes a rule, and which jobs run automatically. The [searchable index](docs/reference/index.html) also works offline. Download the HTML file and open it in a browser.
+
 ```text
 your-os/
 ├── dashboard/
